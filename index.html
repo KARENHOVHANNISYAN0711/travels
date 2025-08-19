@@ -1,0 +1,1216 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderlust Adventures - Discover Your Next Journey</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        :root {
+            --primary: #FF6B35;
+            --secondary: #F7931E;
+            --accent: #D4AF37;
+            --light: #FFF8F0;
+            --dark: #333333;
+            --text: #555555;
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            color: var(--text);
+            background-color: var(--light);
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+        
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--dark);
+            font-weight: 700;
+        }
+        
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header & Navigation */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+        }
+        
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px 0;
+        }
+        
+        .logo {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--primary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+        }
+        
+        .logo span {
+            color: var(--secondary);
+        }
+        
+        .nav-links {
+            display: flex;
+            list-style: none;
+        }
+        
+        .nav-links li {
+            margin-left: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+        
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background-color: var(--primary);
+            transition: width 0.3s ease;
+        }
+        
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+        
+        .burger {
+            display: none;
+            cursor: pointer;
+        }
+        
+        .burger div {
+            width: 25px;
+            height: 3px;
+            background-color: var(--dark);
+            margin: 5px;
+            transition: all 0.3s ease;
+        }
+        
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            background: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url(https://www.explore.com/img/gallery/the-worlds-best-places-to-put-on-your-travel-bucket-list/l-intro-1668448379.jpg) no-repeat center center/cover;
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: white;
+            position: relative;
+        }
+        
+        .hero-content {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .hero h1 {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: white;
+            animation: fadeInDown 1s ease;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            animation: fadeInUp 1s ease 0.5s both;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 107, 53, 0.3);
+            animation: fadeInUp 1s ease 1s both;
+        }
+        
+        .cta-button:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 107, 53, 0.4);
+        }
+        
+        /* Parallax Sections */
+        .parallax {
+            height: 500px;
+            background-attachment: fixed;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-size: cover;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+        }
+        
+        .parallax-1 {
+            background-image: url(https://cdn.wallpapersafari.com/68/2/MShsNr.jpg);
+        }
+        
+        .parallax-2 {
+            background-image: url(https://cdn.wallpapersafari.com/44/52/teVspd.jpg);
+        }
+        
+        .parallax-content {
+            max-width: 800px;
+            padding: 0 20px;
+        }
+        
+        .parallax h2 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        .parallax p {
+            font-size: 1.2rem;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+        
+        /* Tour Packages */
+        .tour-packages {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+            position: relative;
+            display: inline-block;
+        }
+        
+        .section-title h2::after {
+            content: '';
+            position: absolute;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary);
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+        
+        .section-title p {
+            color: var(--text);
+            max-width: 700px;
+            margin: 20px auto 0;
+        }
+        
+        .packages-container {
+            display: flex;
+            overflow-x: auto;
+            scroll-behavior: smooth;
+            gap: 30px;
+            padding: 20px 0;
+            scrollbar-width: none; /* Firefox */
+        }
+        
+        .packages-container::-webkit-scrollbar {
+            display: none; /* Chrome, Safari, Opera */
+        }
+        
+        .package-card {
+            min-width: 300px;
+            background-color: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .package-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+        
+        .package-img {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .package-img img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+        
+        .package-card:hover .package-img img {
+            transform: scale(1.1);
+        }
+        
+        .package-content {
+            padding: 20px;
+        }
+        
+        .package-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .package-price {
+            font-size: 1.3rem;
+            color: var(--primary);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .package-duration {
+            display: inline-block;
+            background-color: var(--light);
+            color: var(--secondary);
+            padding: 5px 10px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 15px;
+        }
+        
+        .package-desc {
+            margin-bottom: 20px;
+            color: var(--text);
+            font-size: 0.95rem;
+        }
+        
+        .book-now {
+            display: inline-block;
+            background-color: var(--primary);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+        
+        .book-now:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+        }
+        
+        /* Booking Form */
+        .booking-section {
+            padding: 100px 0;
+            background-color: var(--light);
+        }
+        
+        .booking-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            align-items: center;
+        }
+        
+        .booking-content {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .booking-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .booking-content p {
+            margin-bottom: 30px;
+            color: var(--text);
+        }
+        
+        .features {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .feature {
+            display: flex;
+            align-items: flex-start;
+        }
+        
+        .feature-icon {
+            background-color: var(--primary);
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+        
+        .feature-text h4 {
+            margin-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .booking-form {
+            flex: 1;
+            min-width: 300px;
+            background-color: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+        
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: border-color 0.3s ease;
+        }
+        
+        .form-control:focus {
+            outline: none;
+            border-color: var(--primary);
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background-color: var(--primary);
+            color: white;
+            padding: 15px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+        }
+        
+        .submit-btn:hover {
+            background-color: var(--secondary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(255, 107, 53, 0.3);
+        }
+        
+        /* Testimonials */
+        .testimonials {
+            padding: 100px 0;
+            background-color: white;
+        }
+        
+        .testimonial-slider {
+            max-width: 800px;
+            margin: 0 auto;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .testimonial-container {
+            display: flex;
+            transition: transform 0.5s ease;
+        }
+        
+        .testimonial {
+            min-width: 100%;
+            padding: 0 20px;
+            text-align: center;
+        }
+        
+        .testimonial-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            margin: 0 auto 20px;
+            border: 5px solid var(--primary);
+        }
+        
+        .testimonial-text {
+            font-style: italic;
+            margin-bottom: 20px;
+            font-size: 1.1rem;
+            color: var(--text);
+        }
+        
+        .testimonial-author {
+            font-weight: 600;
+            color: var(--dark);
+        }
+        
+        .testimonial-role {
+            color: var(--secondary);
+            font-size: 0.9rem;
+        }
+        
+        .slider-controls {
+            display: flex;
+            justify-content: center;
+            margin-top: 40px;
+            gap: 15px;
+        }
+        
+        .slider-btn {
+            background-color: var(--light);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+        
+        .slider-btn:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+        
+        /* Footer */
+        footer {
+            background-color: var(--dark);
+            color: white;
+            padding: 80px 0 20px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 50px;
+            margin-bottom: 60px;
+        }
+        
+        .footer-col {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-col h3 {
+            color: white;
+            margin-bottom: 20px;
+            font-size: 1.3rem;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .footer-col h3::after {
+            content: '';
+            position: absolute;
+            left: 0;
+            bottom: 0;
+            width: 50px;
+            height: 2px;
+            background-color: var(--primary);
+        }
+        
+        .footer-col p, .footer-col li {
+            margin-bottom: 10px;
+            color: #bbb;
+        }
+        
+        .footer-col ul {
+            list-style: none;
+        }
+        
+        .footer-col ul li a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .footer-col ul li a:hover {
+            color: var(--primary);
+        }
+        
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .social-links a {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            color: white;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .social-links a:hover {
+            background-color: var(--primary);
+            transform: translateY(-3px);
+        }
+        
+        .copyright {
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            color: #bbb;
+            font-size: 0.9rem;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .animate {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s ease, transform 0.6s ease;
+        }
+        
+        .animate.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        
+        /* Responsive Design */
+        @media screen and (max-width: 768px) {
+            .nav-links {
+                position: absolute;
+                right: 0;
+                top: 70px;
+                background-color: white;
+                flex-direction: column;
+                align-items: center;
+                width: 100%;
+                padding: 20px 0;
+                box-shadow: 0 10px 10px rgba(0, 0, 0, 0.1);
+                transform: translateY(-150%);
+                transition: transform 0.3s ease;
+            }
+            
+            .nav-links.active {
+                transform: translateY(0);
+            }
+            
+            .nav-links li {
+                margin: 15px 0;
+            }
+            
+            .burger {
+                display: block;
+            }
+            
+            .burger.active div:nth-child(1) {
+                transform: rotate(-45deg) translate(-5px, 6px);
+            }
+            
+            .burger.active div:nth-child(2) {
+                opacity: 0;
+            }
+            
+            .burger.active div:nth-child(3) {
+                transform: rotate(45deg) translate(-5px, -6px);
+            }
+            
+            .hero h1 {
+                font-size: 3rem;
+            }
+            
+            .parallax {
+                height: 400px;
+            }
+            
+            .parallax h2 {
+                font-size: 2.5rem;
+            }
+            
+            .section-title h2 {
+                font-size: 2rem;
+            }
+            
+            .booking-container {
+                flex-direction: column;
+            }
+            
+            .booking-form {
+                order: -1;
+            }
+            
+            .features {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">Wander<span>lust</span></a>
+                <ul class="nav-links">
+                    <li><a href="#home">Home</a></li>
+                    <li><a href="#packages">Packages</a></li>
+                    <li><a href="#booking">Book Now</a></li>
+                    <li><a href="#testimonials">Testimonials</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
+                <div class="burger">
+                    <div class="line1"></div>
+                    <div class="line2"></div>
+                    <div class="line3"></div>
+                </div>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <div class="hero-content">
+            <h1>Discover the World with Us</h1>
+            <p>Experience breathtaking destinations, create unforgettable memories, and embark on adventures of a lifetime with our expertly crafted tour packages.</p>
+            <a href="#packages" class="cta-button">Explore Tours</a>
+        </div>
+    </section>
+
+    <!-- Parallax Section 1 -->
+    <div class="parallax parallax-1">
+        <div class="parallax-content">
+            <h2>Adventure Awaits</h2>
+            <p>From mountain treks to jungle expeditions, our adventure tours will push your limits and reward you with unparalleled experiences.</p>
+        </div>
+    </div>
+
+    <!-- Tour Packages -->
+    <section class="tour-packages" id="packages">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Tour Packages</h2>
+                <p>Explore our carefully curated collection of tour packages designed to suit every traveler's dream and budget.</p>
+            </div>
+
+            <div class="swiper mySwiper swiper-container">
+                <div class="swiper-wrapper">
+                    <div class="swiper-slide package-card animate">
+                        <div class="package-img">
+                            <img src="https://placehold.co/600x400/FF6B35/FFFFFF?text=Bali+Escape" alt="Bali Escape">
+                        </div>
+                        <div class="package-content">
+                            <h3>Bali Escape</h3>
+                            <div class="package-price">$1,299</div>
+                            <span class="package-duration">7 Days / 6 Nights</span>
+                            <p class="package-desc">Experience the tropical paradise of Bali with visits to Ubud, Seminyak, and Nusa Dua. Enjoy beach relaxation, cultural tours, and traditional Balinese cuisine.</p>
+                            <a href="#booking" class="book-now">Book Now</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide package-card animate">
+                        <div class="package-img">
+                            <img src="https://placehold.co/600x400/F7931E/FFFFFF?text=Safari+Adventure" alt="Safari Adventure">
+                        </div>
+                        <div class="package-content">
+                            <h3>African Safari</h3>
+                            <div class="package-price">$2,499</div>
+                            <span class="package-duration">10 Days / 9 Nights</span>
+                            <p class="package-desc">Embark on an unforgettable safari adventure in Kenya and Tanzania. Witness the Big Five, experience the Great Migration, and stay in luxury safari lodges.</p>
+                            <a href="#booking" class="book-now">Book Now</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide package-card animate">
+                        <div class="package-img">
+                            <img src="https://placehold.co/600x400/D4AF37/FFFFFF?text=European+Tour" alt="European Tour">
+                        </div>
+                        <div class="package-content">
+                            <h3>European Explorer</h3>
+                            <div class="package-price">$1,899</div>
+                            <span class="package-duration">12 Days / 11 Nights</span>
+                            <p class="package-desc">Discover the cultural treasures of Europe with visits to Paris, Rome, Barcelona, and Vienna. Experience art, history, architecture, and culinary delights.</p>
+                            <a href="#booking" class="book-now">Book Now</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide package-card animate">
+                        <div class="package-img">
+                            <img src="https://placehold.co/600x400/FF6B35/FFFFFF?text=Machu+Picchu" alt="Machu Picchu">
+                        </div>
+                        <div class="package-content">
+                            <h3>Andes Adventure</h3>
+                            <div class="package-price">$1,599</div>
+                            <span class="package-duration">8 Days / 7 Nights</span>
+                            <p class="package-desc">Hike the Inca Trail to Machu Picchu, explore Cusco's colonial architecture, and experience the vibrant culture of Peru's Andean region.</p>
+                            <a href="#booking" class="book-now">Book Now</a>
+                        </div>
+                    </div>
+                    <div class="swiper-slide package-card animate">
+                        <div class="package-img">
+                            <img src="https://placehold.co/600x400/F7931E/FFFFFF?text=Maldives+Retreat" alt="Maldives Retreat">
+                        </div>
+                        <div class="package-content">
+                            <h3>Maldives Retreat</h3>
+                            <div class="package-price">$2,999</div>
+                            <span class="package-duration">5 Days / 4 Nights</span>
+                            <p class="package-desc">Indulge in luxury at an overwater bungalow in the Maldives. Enjoy pristine beaches, crystal-clear waters, world-class diving, and spa treatments.</p>
+                            <a href="#booking" class="book-now">Book Now</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!-- <div class="packages-container">
+                <div class="package-card animate">
+                    <div class="package-img">
+                        <img src="https://placehold.co/600x400/FF6B35/FFFFFF?text=Bali+Escape" alt="Bali Escape">
+                    </div>
+                    <div class="package-content">
+                        <h3>Bali Escape</h3>
+                        <div class="package-price">$1,299</div>
+                        <span class="package-duration">7 Days / 6 Nights</span>
+                        <p class="package-desc">Experience the tropical paradise of Bali with visits to Ubud, Seminyak, and Nusa Dua. Enjoy beach relaxation, cultural tours, and traditional Balinese cuisine.</p>
+                        <a href="#booking" class="book-now">Book Now</a>
+                    </div>
+                </div>
+                <div class="package-card animate">
+                    <div class="package-img">
+                        <img src="https://placehold.co/600x400/F7931E/FFFFFF?text=Safari+Adventure" alt="Safari Adventure">
+                    </div>
+                    <div class="package-content">
+                        <h3>African Safari</h3>
+                        <div class="package-price">$2,499</div>
+                        <span class="package-duration">10 Days / 9 Nights</span>
+                        <p class="package-desc">Embark on an unforgettable safari adventure in Kenya and Tanzania. Witness the Big Five, experience the Great Migration, and stay in luxury safari lodges.</p>
+                        <a href="#booking" class="book-now">Book Now</a>
+                    </div>
+                </div>
+                <div class="package-card animate">
+                    <div class="package-img">
+                        <img src="https://placehold.co/600x400/D4AF37/FFFFFF?text=European+Tour" alt="European Tour">
+                    </div>
+                    <div class="package-content">
+                        <h3>European Explorer</h3>
+                        <div class="package-price">$1,899</div>
+                        <span class="package-duration">12 Days / 11 Nights</span>
+                        <p class="package-desc">Discover the cultural treasures of Europe with visits to Paris, Rome, Barcelona, and Vienna. Experience art, history, architecture, and culinary delights.</p>
+                        <a href="#booking" class="book-now">Book Now</a>
+                    </div>
+                </div>
+                <div class="package-card animate">
+                    <div class="package-img">
+                        <img src="https://placehold.co/600x400/FF6B35/FFFFFF?text=Machu+Picchu" alt="Machu Picchu">
+                    </div>
+                    <div class="package-content">
+                        <h3>Andes Adventure</h3>
+                        <div class="package-price">$1,599</div>
+                        <span class="package-duration">8 Days / 7 Nights</span>
+                        <p class="package-desc">Hike the Inca Trail to Machu Picchu, explore Cusco's colonial architecture, and experience the vibrant culture of Peru's Andean region.</p>
+                        <a href="#booking" class="book-now">Book Now</a>
+                    </div>
+                </div>
+                <div class="package-card animate">
+                    <div class="package-img">
+                        <img src="https://placehold.co/600x400/F7931E/FFFFFF?text=Maldives+Retreat" alt="Maldives Retreat">
+                    </div>
+                    <div class="package-content">
+                        <h3>Maldives Retreat</h3>
+                        <div class="package-price">$2,999</div>
+                        <span class="package-duration">5 Days / 4 Nights</span>
+                        <p class="package-desc">Indulge in luxury at an overwater bungalow in the Maldives. Enjoy pristine beaches, crystal-clear waters, world-class diving, and spa treatments.</p>
+                        <a href="#booking" class="book-now">Book Now</a>
+                    </div>
+                </div>
+            </div> -->
+        </div>
+    </section>
+
+    <!-- Parallax Section 2 -->
+    <div class="parallax parallax-2">
+        <div class="parallax-content">
+            <h2>Cultural Immersion</h2>
+            <p>Connect with local communities, learn traditional crafts, and experience authentic cultural practices that make each destination unique.</p>
+        </div>
+    </div>
+
+    <!-- Booking Section -->
+    <section class="booking-section" id="booking">
+        <div class="container">
+            <div class="booking-container">
+                <div class="booking-content animate">
+                    <h2>Plan Your Dream Vacation</h2>
+                    <p>Our travel experts are ready to help you create the perfect itinerary. Whether you're looking for a romantic getaway, family adventure, or solo expedition, we'll make your travel dreams a reality.</p>
+                    <div class="features">
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Expert Guides</h4>
+                                <p>Knowledgeable local guides enhance your experience</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Best Price Guarantee</h4>
+                                <p>We'll match any lower price you find</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>24/7 Support</h4>
+                                <p>Round-the-clock assistance during your journey</p>
+                            </div>
+                        </div>
+                        <div class="feature">
+                            <div class="feature-icon">✓</div>
+                            <div class="feature-text">
+                                <h4>Flexible Booking</h4>
+                                <p>Easy changes and cancellations with our policy</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <form class="booking-form animate">
+                    <h2 style="color: var(--dark); margin-bottom: 20px;">Request a Quote</h2>
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" class="form-control" placeholder="Enter your email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" class="form-control" placeholder="Enter your phone number" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="destination">Destination</label>
+                        <select id="destination" class="form-control" required>
+                            <option value="" disabled selected>Select a destination</option>
+                            <option value="bali">Bali, Indonesia</option>
+                            <option value="africa">African Safari</option>
+                            <option value="europe">Europe Explorer</option>
+                            <option value="peru">Machu Picchu, Peru</option>
+                            <option value="maldives">Maldives</option>
+                            <option value="japan">Japan</option>
+                            <option value="iceland">Iceland</option>
+                            <option value="custom">Custom Destination</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="travelers">Number of Travelers</label>
+                        <select id="travelers" class="form-control" required>
+                            <option value="" disabled selected>Select number of travelers</option>
+                            <option value="1">1</option>
+                            <option value="2">2</option>
+                            <option value="3">3</option>
+                            <option value="4">4</option>
+                            <option value="5">5</option>
+                            <option value="6">6+</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="date">Preferred Travel Date</label>
+                        <input type="date" id="date" class="form-control" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Special Requests</label>
+                        <textarea id="message" class="form-control" rows="4" placeholder="Let us know about any special requirements or interests"></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials" id="testimonials">
+        <div class="container">
+            <div class="section-title">
+                <h2>What Our Travelers Say</h2>
+                <p>Don't just take our word for it - hear from our satisfied customers who have experienced the journey of a lifetime.</p>
+            </div>
+            <div class="testimonial-slider">
+                <div class="testimonial-container">
+                    <div class="testimonial">
+                        <img src="https://placehold.co/100x100/FF6B35/FFFFFF?text=Sarah+J" alt="Sarah Johnson" class="testimonial-img">
+                        <p class="testimonial-text">"Our African safari with Wanderlust Adventures was absolutely incredible! From the moment we landed, every detail was perfectly organized. The wildlife sightings were beyond our expectations, and our guide was incredibly knowledgeable. This was truly a once-in-a-lifetime experience!"</p>
+                        <div class="testimonial-author">Sarah Johnson</div>
+                        <div class="testimonial-role">Adventure Traveler</div>
+                    </div>
+                </div>
+                <div class="slider-controls">
+                    <button class="slider-btn prev-btn">←</button>
+                    <button class="slider-btn next-btn">→</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact">
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-col">
+                    <h3>Wanderlust Adventures</h3>
+                    <p>Creating unforgettable travel experiences since 2010. Our mission is to connect travelers with the world's most beautiful destinations while promoting sustainable and responsible tourism.</p>
+                    <div class="social-links">
+                        <a href="#"><span>f</span></a>
+                        <a href="#"><span>t</span></a>
+                        <a href="#"><span>in</span></a>
+                        <a href="#"><span>ig</span></a>
+                    </div>
+                </div>
+                <div class="footer-col">
+                    <h3>Destinations</h3>
+                    <ul>
+                        <li><a href="#">Bali, Indonesia</a></li>
+                        <li><a href="#">African Safari</a></li>
+                        <li><a href="#">Europe Explorer</a></li>
+                        <li><a href="#">Machu Picchu, Peru</a></li>
+                        <li><a href="#">Maldives</a></li>
+                        <li><a href="#">Japan</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="#home">Home</a></li>
+                        <li><a href="#packages">Tour Packages</a></li>
+                        <li><a href="#booking">Book Now</a></li>
+                        <li><a href="#testimonials">Testimonials</a></li>
+                        <li><a href="#">About Us</a></li>
+                        <li><a href="#">Blog</a></li>
+                    </ul>
+                </div>
+                <div class="footer-col">
+                    <h3>Contact Us</h3>
+                    <p><strong>Phone:</strong> +1 (555) 123-4567</p>
+                    <p><strong>Email:</strong> info@wanderlustadventures.com</p>
+                    <p><strong>Address:</strong> 123 Travel Street, Adventure City, AC 12345</p>
+                </div>
+            </div>
+            <div class="copyright">
+                <p>&copy; 2023 Wanderlust Adventures. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+    <!-- Initialize Swiper -->
+    <script>
+      var swiper = new Swiper(".mySwiper", {
+        slidesPerView: 3,
+        spaceBetween: 30,
+        pagination: {
+          el: ".swiper-pagination",
+          clickable: true,
+        },
+        loop : true
+      });
+    </script>
+
+    <script>
+        // Mobile Menu Toggle
+        const burger = document.querySelector('.burger');
+        const navLinks = document.querySelector('.nav-links');
+        
+        burger.addEventListener('click', () => {
+            navLinks.classList.toggle('active');
+            burger.classList.toggle('active');
+        });
+        
+        // Close menu when clicking on a link
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navLinks.classList.remove('active');
+                burger.classList.remove('active');
+            });
+        });
+        
+        // Scroll Animation
+        const animatedElements = document.querySelectorAll('.animate');
+        
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, { threshold: 0.1 });
+        
+        animatedElements.forEach(element => {
+            observer.observe(element);
+        });
+        
+        // Testimonial Slider
+        const testimonialContainer = document.querySelector('.testimonial-container');
+        const prevBtn = document.querySelector('.prev-btn');
+        const nextBtn = document.querySelector('.next-btn');
+        let currentIndex = 0;
+        
+        // Add more testimonials dynamically
+        const testimonials = [
+            {
+                name: "Michael Chen",
+                role: "Family Traveler",
+                text: "Our family trip to Japan was perfectly organized by Wanderlust Adventures. The cultural experiences were amazing, and our children learned so much. The attention to detail made our vacation stress-free and unforgettable.",
+                img: "https://placehold.co/100x100/F7931E/FFFFFF?text=Michael+C"
+            },
+            {
+                name: "Emma Rodriguez",
+                role: "Solo Traveler",
+                text: "As a solo female traveler, I was nervous about my trip to Iceland, but Wanderlust Adventures made me feel completely safe and welcomed. The small group tour allowed me to make friends while still having time for personal exploration. The Northern Lights were magical!",
+                img: "https://placehold.co/100x100/D4AF37/FFFFFF?text=Emma+R"
+            },
+            {
+                name: "David Thompson",
+                role: "Honeymoon Couple",
+                text: "Our Maldives honeymoon was beyond our wildest dreams. The overwater bungalow was luxurious, the service was impeccable, and the private dinner on the beach was the most romantic evening of our lives. Thank you for making our special trip perfect!",
+                img: "https://placehold.co/100x100/FF6B35/FFFFFF?text=David+T"
+            }
+        ];
+        
+        function createTestimonials() {
+            testimonials.forEach((testimonial, index) => {
+                if (index === 0) return; // First one already exists
+                
+                const testimonialDiv = document.createElement('div');
+                testimonialDiv.className = 'testimonial';
+                testimonialDiv.innerHTML = `
+                    <img src="${testimonial.img}" alt="${testimonial.name}" class="testimonial-img">
+                    <p class="testimonial-text">"${testimonial.text}"</p>
+                    <div class="testimonial-author">${testimonial.name}</div>
+                    <div class="testimonial-role">${testimonial.role}</div>
+                `;
+                testimonialContainer.appendChild(testimonialDiv);
+            });
+        }
+        
+        createTestimonials();
+        
+        function updateSlider() {
+            testimonialContainer.style.transform = `translateX(-${currentIndex * 100}%)`;
+        }
+        
+        nextBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex + 1) % testimonials.length;
+            updateSlider();
+        });
+        
+        prevBtn.addEventListener('click', () => {
+            currentIndex = (currentIndex - 1 + testimonials.length) % testimonials.length;
+            updateSlider();
+        });
+        
+        // Auto-rotate testimonials
+        setInterval(() => {
+            currentIndex = (currentIndex + 1) % testimonials.length;
+            updateSlider();
+        }, 5000);
+        
+        // Parallax Effect
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const parallax1 = document.querySelector('.parallax-1');
+            const parallax2 = document.querySelector('.parallax-2');
+            
+            parallax1.style.backgroundPositionY = scrolled * 0.7 + 'px';
+            parallax2.style.backgroundPositionY = scrolled * 0.7 + 'px';
+        });
+        
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+        
+        // Form submission
+        const bookingForm = document.querySelector('.booking-form');
+        bookingForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Thank you for your inquiry! One of our travel specialists will contact you within 24 hours to discuss your dream vacation.');
+            bookingForm.reset();
+        });
+    </script>
+</body>
+</html>
